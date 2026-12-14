@@ -1,65 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Personal AI</title>
-  <style>
-    * { box-sizing: border-box; font-family: Arial, sans-serif; }
-    body { margin: 0; background: #111; color: #fff; display: flex; flex-direction: column; height: 100vh; }
-    header { padding: 14px; background: #1b1b1b; border-bottom: 1px solid #2c2c2c; font-weight: bold; text-align: center; }
-    #chat { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-    .msg { max-width: 82%; padding: 10px 14px; border-radius: 14px; line-height: 1.4; white-space: pre-wrap; word-wrap: break-word; }
-    .user { background: #2563eb; align-self: flex-end; }
-    .bot { background: #262626; align-self: flex-start; }
-    form { display: flex; gap: 8px; padding: 10px; background: #1b1b1b; border-top: 1px solid #2c2c2c; }
-    input { flex: 1; padding: 12px; border-radius: 10px; border: 1px solid #333; background: #111; color: #fff; font-size: 16px; }
-    button { padding: 12px 18px; border-radius: 10px; border: none; background: #16a34a; color: #fff; font-weight: bold; font-size: 15px; }
-  </style>
+  <title>اختبار</title>
 </head>
 <body>
-  <header>My Personal AI</header>
-  <div id="chat"></div>
-  <form id="form">
-    <input id="input" type="text" placeholder="Type a message..." required />
-    <button type="submit">Send</button>
-  </form>
-
-  <script>
-    const chat = document.getElementById("chat");
-    const form = document.getElementById("form");
-    const input = document.getElementById("input");
-
-    function addMsg(text, cls) {
-      const div = document.createElement("div");
-      div.className = "msg " + cls;
-      div.textContent = text;
-      chat.appendChild(div);
-      chat.scrollTop = chat.scrollHeight;
-    }
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const text = input.value.trim();
-      if (!text) return;
-
-      addMsg(text, "user");
-      input.value = "";
-      addMsg("Thinking...", "bot");
-      const loadingEl = chat.lastChild;
-
-      try {
-        const res = await fetch("/api/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: text }),
-        });
-        const data = await res.json();
-        loadingEl.textContent = data.reply || data.error || "No response";
-      } catch {
-        loadingEl.textContent = "Connection error";
-      }
-    });
-  </script>
+  <h2>اختبار الصفحة نجح</h2>
 </body>
 </html>
